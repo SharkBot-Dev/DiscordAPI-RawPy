@@ -61,6 +61,8 @@ class Raw:
                 headers={"Authorization": f"Bot {self.token}"},
                 json=payload
             ) as response:
+                if response.status == 400:
+                    raise discord.RateLimited(30.0)
                 if response.status != 200:
                     text = await response.text()
                     raise RuntimeError(f"Failed to modify member: {response.status} {text}")
@@ -69,7 +71,7 @@ class Raw:
 class RawCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        self.bot.raw = Raw(bot=bot)
+        self.bot.raw = Raw
 
 async def setup(bot):
     await bot.add_cog(RawCog(bot))
