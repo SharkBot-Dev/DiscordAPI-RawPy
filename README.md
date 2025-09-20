@@ -1,5 +1,5 @@
 # DiscordAPI-RawPy
-DiscorfAPIを生で使用するためのライブラリ
+DiscordAPIを生で使用するためのライブラリ
 
 # 使い方
 cogとして、raw.pyを読み込んで使用してください。
